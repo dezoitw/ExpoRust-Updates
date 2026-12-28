@@ -33,6 +33,14 @@ Se aparecerem dois APKs na versão 0.9.3, escolha **ExpoRust.apk**. O arquivo Ae
 - O Estúdio de som aparece na busca das configurações. O filtro de versões de estúdio evita trechos curtos e álbuns instrumentais.
 - O ajuste de letras sincronizadas limita o trabalho de comparação em gravações longas.
 
+### Playlists e acesso no Android
+
+- Ao abrir o player principal sem sessão salva, use **Entrar com o Google**. Uma sessão válida evita repetir o login.
+- Na importação do Spotify, a prévia exibe a capa fornecida pela origem e a associa à playlist criada. Se a origem não fornecer uma imagem, a playlist mantém a arte padrão.
+- Em **⋮ → Editar playlist**, escolha **Trocar foto** e salve. **Restaurar original** remove a escolha manual. A foto é local e não altera sua conta do Spotify.
+- Ao tocar no botão de embaralhar, escolha a ordem comum ou a **ordem aleatória inteligente**. A opção inteligente separa faixas do mesmo artista sempre que possível e mantém as músicas da seleção.
+- O perfil JBL Quantum 400 foi retirado dos menus de áudio do Windows e do Android.
+
 ### Expo Link
 
 Com as duas prévias conectadas, abra **Configurações → Expo Link** no celular. Em **Copiar ajustes de áudio do PC**, toque em **Aplicar** para copiar uma vez o crossfade e o nível de normalização compatível. O modo Alto fica no computador. A cópia preserva o equalizador do celular e os perfis dos fones.
