@@ -1,20 +1,24 @@
 ![ExpoRust — Música no celular e no computador](exporust.png)
 
-<div align="center">
+<p align="center"><strong>Controle a música do computador pelo celular.</strong><br>Expo Link conecta o player do Windows ao Android na sua rede local.</p>
+<p align="center"><a href="https://github.com/dezoitw/ExpoRust-PC/releases/download/v1.0.0/ExpoRust-1.0.0-Windows-x64.zip"><img src="docs/images/download-Windows.svg" width="270" alt="Baixar para Windows"></a><br><sub>PC · Windows x64 · ZIP privado</sub></p>
+<p align="center"><a href="https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk"><img src="docs/images/download-Android.svg" width="270" alt="Baixar para Android"></a><br><sub>Android · APK público</sub></p>
 
-[**Baixar para Android**](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk)　 · 　[Notas da versão](#exporust-100)　 · 　[Como conectar](#expo-link)　 · 　[Site do dezoitw](https://dezoitw.pages.dev/#exporust)
+<p align="center"><a href="#primeiros-passos">Primeiros passos</a> · <a href="https://github.com/dezoitw/ExpoRust-Updates#exporust-100">Novidades</a> · <a href="https://dezoitw.pages.dev/#exporust">Site</a></p>
 
-</div>
+## Primeiros passos
+
+Para baixar o ZIP, entre no GitHub com uma conta autorizada no projeto privado. Sem acesso, o GitHub pode exibir erro 404. Extraia a pasta completa e abra **ExpoRust.exe**.
 
 ## Escolha sua versão
 
 | Plataforma | Disponibilidade | Acesso |
 | :--- | :--- | :--- |
 | **Android · 0.9.3** | Estável e pública | [Baixar ExpoRust.apk](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk) |
-| **Windows x64 · 1.0.0** | Edição portátil privada | Release disponível para os colaboradores do projeto |
+| **Windows x64 · 1.0.0** | Edição portátil privada | [Baixar para PC](https://github.com/dezoitw/ExpoRust-PC/releases/download/v1.0.0/ExpoRust-1.0.0-Windows-x64.zip) |
 | **Android · 1.0.0** | Testes internos | Apenas notas públicas |
 
-O botão de download entrega a versão estável do Android. Os recursos da edição 1.0.0 estão descritos a seguir para quem acompanha o desenvolvimento.
+O botão do Android entrega a versão estável do Android. Os recursos da edição 1.0.0 estão descritos a seguir para quem acompanha o desenvolvimento.
 
 ## ExpoRust 1.0.0
 

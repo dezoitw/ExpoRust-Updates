@@ -1,0 +1,35 @@
+name: Manter a versão estável mais recente
+on:
+  release:
+    types: [published, released, edited]
+  workflow_dispatch:
+  schedule:
+    - cron: '26 6 * * *'
+permissions:
+  contents: write
+concurrency: retain-stable
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Validar download e remover versões anteriores
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest=$(gh api repos/$GH_REPO/releases/latest)
+          tag=$(jq -r .tag_name <<< "$latest")
+          [[ "$tag" =~ ^v[0-9]+([.][0-9]+)*$ ]]
+          asset=ExpoRust.apk
+          jq -e --arg a "$asset" 'any(.assets[]; .name==$a and .state=="uploaded" and .size>0)' <<< "$latest"
+          gh release download "$tag" -p "$asset" -O "$RUNNER_TEMP/package.zip"
+          unzip -tq "$RUNNER_TEMP/package.zip"
+          cutoff=$(jq -r .published_at <<< "$latest")
+          gh api --paginate repos/$GH_REPO/releases --jq '.[] | select(.draft==false and .prerelease==false) | [.tag_name,.published_at] | @tsv' > "$RUNNER_TEMP/stable"
+          while read -r old date; do
+            [[ "$old" =~ ^v[0-9]+([.][0-9]+)*$ && "$old" != "$tag" && "$date" < "$cutoff" ]] || continue
+            [[ $(gh api repos/$GH_REPO/releases/latest --jq .tag_name) == "$tag" ]] || exit 1
+            gh release delete "$old" --cleanup-tag --yes
+          done < "$RUNNER_TEMP/stable"
