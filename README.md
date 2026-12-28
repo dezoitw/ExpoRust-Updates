@@ -17,6 +17,26 @@
 
 Se aparecerem dois APKs na versão 0.9.3, escolha **ExpoRust.apk**. O arquivo Aeri-ExpoRust.apk é uma cópia para instalações antigas.
 
+## Notas de desenvolvimento · 1.0.0 Preview 2
+
+**Em testes internos no Windows e no Android.** A versão estável continua sendo a 0.9.3. Esta página traz as mudanças em avaliação. A prévia ainda não está disponível para download.
+
+### Windows
+
+- O Expo Link atualiza a fila quando chegam o título ou a duração de uma faixa.
+- O pacote de ícones passa a incluir máscaras de transparência para os tamanhos pequenos.
+- O leitor de áudio diferencia Vorbis de Opus ao verificar arquivos Ogg.
+
+### Android
+
+- A prévia abre a página oficial no navegador para atualizar. O ExpoRust deixa de solicitar a permissão de instalar aplicativos. O Android e o Play Protect continuam responsáveis pelas verificações do dispositivo.
+- O Estúdio de som aparece na busca das configurações. O filtro de versões de estúdio evita trechos curtos e álbuns instrumentais.
+- O ajuste de letras sincronizadas limita o trabalho de comparação em gravações longas.
+
+### Expo Link
+
+Com as duas prévias conectadas, abra **Configurações → Expo Link** no celular. Em **Copiar ajustes de áudio do PC**, toque em **Aplicar** para copiar uma vez o crossfade e o nível de normalização compatível. O modo Alto fica no computador. A cópia preserva o equalizador do celular e os perfis dos fones.
+
 ## Atualize com segurança
 
 1. Confira se o endereço começa com **github.com/dezoitw/ExpoRust-Updates**.
