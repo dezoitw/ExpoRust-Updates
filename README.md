@@ -1,71 +1,72 @@
+![ExpoRust — Música no celular e no computador](exporust.png)
+
 <div align="center">
 
-# ExpoRust
-
-**Música no Android e no Windows**
-
-[Baixar APK estável](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk) · [Notas da versão](https://github.com/dezoitw/ExpoRust-Updates/releases/latest) · [Todas as versões](https://github.com/dezoitw/ExpoRust-Updates/releases)
+[**Baixar para Android**](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk)　 · 　[Notas da versão](#exporust-100)　 · 　[Como conectar](#expo-link)　 · 　[Site do dezoitw](https://dezoitw.pages.dev/#exporust)
 
 </div>
 
-## Escolha a versão
+## Escolha sua versão
 
-| Canal | Para quem é | Onde encontrar |
-| --- | --- | --- |
-| Estável · Android | Uso diário | [ExpoRust.apk](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk) |
-| Pré-lançamentos | Quem quer testar novidades e relatar problemas | [Releases marcadas como Pre-release](https://github.com/dezoitw/ExpoRust-Updates/releases) |
+| Plataforma | Disponibilidade | Acesso |
+| :--- | :--- | :--- |
+| **Android · 0.9.3** | Estável e pública | [Baixar ExpoRust.apk](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk) |
+| **Windows x64 · 1.0.0** | Edição portátil privada | Release disponível para os colaboradores do projeto |
+| **Android · 1.0.0** | Testes internos | Apenas notas públicas |
 
-Se aparecerem dois APKs na versão 0.9.3, escolha **ExpoRust.apk**. O arquivo Aeri-ExpoRust.apk é uma cópia para instalações antigas.
+O botão de download entrega a versão estável do Android. Os recursos da edição 1.0.0 estão descritos a seguir para quem acompanha o desenvolvimento.
 
-## Notas de desenvolvimento · 1.0.0 Preview 2
+## ExpoRust 1.0.0
 
-**Em testes internos no Windows e no Android.** A versão estável continua sendo a 0.9.3. Esta página traz as mudanças em avaliação. A prévia ainda não está disponível para download.
+### Windows　·　Edição portátil
 
-### Windows
+Extraia o pacote e abra **ExpoRust.exe**. O programa pede o login do Google quando não encontra uma sessão salva. Com o arquivo **portable.txt** ao lado do executável, as preferências ficam na pasta **data**.
 
-- O Expo Link atualiza a fila quando chegam o título ou a duração de uma faixa.
-- O pacote de ícones passa a incluir máscaras de transparência para os tamanhos pequenos.
-- O leitor de áudio diferencia Vorbis de Opus ao verificar arquivos Ogg.
+- **Expo Link** atualiza a fila quando recebe títulos e durações das músicas.
+- **Áudio** diferencia Vorbis e Opus em arquivos Ogg. O perfil JBL Quantum 400 foi removido.
+- **Interface** usa ícones com transparência corrigida nos tamanhos pequenos.
 
-### Android
+### Android　·　Edição em testes
 
-- A prévia abre a página oficial no navegador para atualizar. O ExpoRust deixa de solicitar a permissão de instalar aplicativos. O Android e o Play Protect continuam responsáveis pelas verificações do dispositivo.
-- O Estúdio de som aparece na busca das configurações. O filtro de versões de estúdio evita trechos curtos e álbuns instrumentais.
-- O ajuste de letras sincronizadas limita o trabalho de comparação em gravações longas.
+| Na tela | O que mudou |
+| --- | --- |
+| **Importar playlists** | A capa enviada pelo Spotify aparece durante a seleção e acompanha a playlist importada. Sem imagem disponível, o app usa a arte padrão. |
+| **Editar playlist** | Escolha **Trocar foto** e salve. **Restaurar original** remove a escolha manual. A troca fica neste celular e preserva a imagem da conta de origem. |
+| **Embaralhar** | Escolha a ordem comum ou a inteligente. A segunda espaça músicas do mesmo artista sempre que possível e preserva as faixas repetidas. |
+| **Estúdio de som** | A busca encontra os controles de áudio. O filtro de versões de estúdio evita trechos curtos e álbuns instrumentais. |
+| **Letras** | O ajuste palavra por palavra limita o número de comparações em gravações longas. |
+| **Conta e atualizações** | A entrada do player principal usa a sessão Google. O download de atualizações abre no navegador, sem permissão do ExpoRust para instalar aplicativos. |
 
-### Playlists e acesso no Android
+## Expo Link
 
-- Ao abrir o player principal sem sessão salva, use **Entrar com o Google**. Uma sessão válida evita repetir o login.
-- Na importação do Spotify, a prévia exibe a capa fornecida pela origem e a associa à playlist criada. Se a origem não fornecer uma imagem, a playlist mantém a arte padrão.
-- Em **⋮ → Editar playlist**, escolha **Trocar foto** e salve. **Restaurar original** remove a escolha manual. A foto é local e não altera sua conta do Spotify.
-- Ao tocar no botão de embaralhar, escolha a ordem comum ou a **ordem aleatória inteligente**. A opção inteligente separa faixas do mesmo artista sempre que possível e mantém as músicas da seleção.
-- O perfil JBL Quantum 400 foi retirado dos menus de áudio do Windows e do Android.
+Use as edições compatíveis do PC e do celular em uma rede local de confiança.
 
-### Expo Link
+1. **No Windows**, abra **Configurações → Conexões → Expo Link** e clique em **Mostrar código**.
+2. **No Android**, abra **Configurações → Expo Link**, escolha o computador e informe os seis números em até dois minutos.
+3. Em **Tocar em**, selecione o aparelho que vai reproduzir a música. A faixa precisa estar disponível no destino.
 
-Com as duas prévias conectadas, abra **Configurações → Expo Link** no celular. Em **Copiar ajustes de áudio do PC**, toque em **Aplicar** para copiar uma vez o crossfade e o nível de normalização compatível. O modo Alto fica no computador. A cópia preserva o equalizador do celular e os perfis dos fones.
+Se o computador não aparecer, digite o endereço exibido por ele. Redes de convidados podem impedir a comunicação entre aparelhos.
 
-## Atualize com segurança
+<details>
+<summary><strong>Como usar as configurações de áudio do computador</strong></summary>
 
-1. Confira se o endereço começa com **github.com/dezoitw/ExpoRust-Updates**.
-2. Compare o SHA-256 do download com o valor na página da versão correspondente. No PowerShell, execute `Get-FileHash .\ExpoRust.apk -Algorithm SHA256` na pasta do download.
-3. Abra o APK e confirme a atualização pelo Android. Se aparecer um alerta do Play Protect ou um conflito de assinatura, interrompa a instalação e informe a mensagem exibida. Mantenha o Play Protect ativado.
+Na página do computador conectado, toque em **Copiar ajustes de áudio do PC → Aplicar**. A cópia transfere uma vez o crossfade e os níveis compatíveis de normalização. O modo Alto fica no PC. O equalizador e os perfis dos fones continuam independentes.
 
-## Expo Link · Em preparação para a versão 1.0
+</details>
 
-Para testar, use versões compatíveis em ambos os dispositivos. O controle clássico por IP usa outro protocolo.
+<details>
+<summary><strong>Como conferir o APK estável</strong></summary>
 
-1. Conecte o PC e o celular à mesma rede local de confiança.
-2. No Windows, abra **Configurações → Conexões → Expo Link** e selecione **Mostrar código**.
-3. No Android, abra **Configurações → Expo Link**, escolha o computador e digite os seis números em até dois minutos.
-4. Use **Tocar em** para escolher o dispositivo de reprodução. A faixa precisa estar disponível no destino.
+Na [página de versões](https://github.com/dezoitw/ExpoRust-Updates/releases), escolha **ExpoRust.apk**. Na versão 0.9.3, o segundo APK é uma cópia para instalações antigas. Confira o SHA-256 indicado na versão correspondente.
 
-Se o PC não aparecer, use o endereço exibido por ele. Evite redes de convidados que isolam os dispositivos.
+No Windows, abra o PowerShell na pasta do download e execute `Get-FileHash .\ExpoRust.apk -Algorithm SHA256`. Se houver divergência, conflito de assinatura ou aviso do Play Protect, interrompa a instalação. Mantenha as proteções do aparelho ativadas.
 
-## Relate um problema
+</details>
 
-[Abra uma ocorrência](https://github.com/dezoitw/ExpoRust-Updates/issues/new) com a versão do aplicativo, o sistema, os passos para reproduzir o problema e o resultado esperado. Oculte dados pessoais, códigos de pareamento e endereços privados das capturas.
+## Suporte
 
-## Créditos
+[Relate um problema](https://github.com/dezoitw/ExpoRust-Updates/issues/new) informando o sistema, a versão do ExpoRust, o que você fez e o resultado esperado. Oculte informações pessoais, códigos de pareamento e endereços privados das capturas.
 
-O desenvolvimento da versão 1.0 usa [Aeri para desktop](https://github.com/grapedjuice/ytm-rs) e [Aeri Mobile](https://github.com/grapedjuice/aeri-mobile). Os projetos de origem são distribuídos sob a GPLv3.
+---
+
+Projeto de [dezoitw](https://dezoitw.pages.dev/) com base em [Aeri](https://github.com/grapedjuice/aeri) e [Aeri Mobile](https://github.com/grapedjuice/aeri-mobile), sob GNU GPLv3.
