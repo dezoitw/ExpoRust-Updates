@@ -1,21 +1,21 @@
 ![ExpoRust — Música no celular e no computador](exporust.png)
 
 <p align="center"><strong>Controle a música do computador pelo celular.</strong><br>Expo Link conecta o player do Windows ao Android na sua rede local.</p>
-<p align="center"><a href="https://github.com/dezoitw/ExpoRust-PC/releases/download/v1.0.0/ExpoRust-Setup-1.0.0.exe"><img src="docs/images/download-Windows.svg" width="270" alt="Baixar para Windows"></a><br><sub>PC · Windows x64 · Instalador EXE · Acesso privado</sub></p>
+<p align="center"><a href="https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust-Setup-1.0.0.exe"><img src="docs/images/download-Windows.svg" width="270" alt="Baixar para Windows"></a><br><sub>PC · Windows x64 · Instalador EXE</sub></p>
 <p align="center"><a href="https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk"><img src="docs/images/download-Android.svg" width="270" alt="Baixar para Android"></a><br><sub>Android · APK público</sub></p>
 
 <p align="center"><a href="#primeiros-passos">Primeiros passos</a> · <a href="https://github.com/dezoitw/ExpoRust-Updates#exporust-100">Novidades</a> · <a href="https://dezoitw.pages.dev/#exporust">Site</a></p>
 
 ## Primeiros passos
 
-Para baixar o instalador, entre no GitHub com uma conta autorizada no projeto privado. Sem acesso, o GitHub pode exibir erro 404. Feche o ExpoRust e execute **ExpoRust-Setup-1.0.0.exe**.
+**Windows x64** — Feche o ExpoRust e execute **ExpoRust-Setup-1.0.0.exe**. O instalador não tem assinatura digital. Confira o SHA-256 na página da versão antes de abrir.
 
 ## Escolha sua versão
 
 | Plataforma | Disponibilidade | Acesso |
 | :--- | :--- | :--- |
 | **Android · 0.9.3** | Estável e pública | [Baixar ExpoRust.apk](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk) |
-| **Windows x64 · 1.0.0** | Instalador privado | [Baixar para PC](https://github.com/dezoitw/ExpoRust-PC/releases/download/v1.0.0/ExpoRust-Setup-1.0.0.exe) |
+| **Windows x64 · 1.0.0** | Instalador EXE | [Baixar para PC](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust-Setup-1.0.0.exe) |
 | **Android · 1.0.0** | Testes internos | Apenas notas públicas |
 
 O botão do Android entrega a versão estável do Android. Os recursos da edição 1.0.0 estão descritos a seguir para quem acompanha o desenvolvimento.
@@ -61,7 +61,7 @@ Na página do computador conectado, toque em **Copiar ajustes de áudio do PC �
 <details>
 <summary><strong>Como conferir o APK estável</strong></summary>
 
-Na [página de versões](https://github.com/dezoitw/ExpoRust-Updates/releases), escolha **ExpoRust.apk**. Na versão 0.9.3, o segundo APK é uma cópia para instalações antigas. Confira o SHA-256 indicado na versão correspondente.
+Na [página de versões](https://github.com/dezoitw/ExpoRust-Updates/releases), escolha **ExpoRust.apk**. Confira o SHA-256 indicado na versão correspondente.
 
 No Windows, abra o PowerShell na pasta do download e execute `Get-FileHash .\ExpoRust.apk -Algorithm SHA256`. Se houver divergência, conflito de assinatura ou aviso do Play Protect, interrompa a instalação. Mantenha as proteções do aparelho ativadas.
 
