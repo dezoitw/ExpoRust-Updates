@@ -70,7 +70,3 @@ No Windows, abra o PowerShell na pasta do download e execute `Get-FileHash .\Exp
 ## Suporte
 
 [Relate um problema](https://github.com/dezoitw/ExpoRust-Updates/issues/new) informando o sistema, a versão do ExpoRust, o que você fez e o resultado esperado. Oculte informações pessoais, códigos de pareamento e endereços privados das capturas.
-
----
-
-Projeto de [dezoitw](https://dezoitw.pages.dev/) com base em [Aeri](https://github.com/grapedjuice/aeri) e [Aeri Mobile](https://github.com/grapedjuice/aeri-mobile), sob GNU GPLv3.
