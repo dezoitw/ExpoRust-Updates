@@ -1,30 +1,30 @@
 ![ExpoRust — Música no celular e no computador](exporust.png)
 
 <p align="center"><strong>Controle a música do computador pelo celular.</strong><br>Expo Link conecta o player do Windows ao Android na sua rede local.</p>
-<p align="center"><a href="https://github.com/dezoitw/ExpoRust-PC/releases/download/v1.0.0/ExpoRust-1.0.0-Windows-x64.zip"><img src="docs/images/download-Windows.svg" width="270" alt="Baixar para Windows"></a><br><sub>PC · Windows x64 · ZIP privado</sub></p>
+<p align="center"><a href="https://github.com/dezoitw/ExpoRust-PC/releases/download/v1.0.0/ExpoRust-Setup-1.0.0.exe"><img src="docs/images/download-Windows.svg" width="270" alt="Baixar para Windows"></a><br><sub>PC · Windows x64 · Instalador EXE · Acesso privado</sub></p>
 <p align="center"><a href="https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk"><img src="docs/images/download-Android.svg" width="270" alt="Baixar para Android"></a><br><sub>Android · APK público</sub></p>
 
 <p align="center"><a href="#primeiros-passos">Primeiros passos</a> · <a href="https://github.com/dezoitw/ExpoRust-Updates#exporust-100">Novidades</a> · <a href="https://dezoitw.pages.dev/#exporust">Site</a></p>
 
 ## Primeiros passos
 
-Para baixar o ZIP, entre no GitHub com uma conta autorizada no projeto privado. Sem acesso, o GitHub pode exibir erro 404. Extraia a pasta completa e abra **ExpoRust.exe**.
+Para baixar o instalador, entre no GitHub com uma conta autorizada no projeto privado. Sem acesso, o GitHub pode exibir erro 404. Feche o ExpoRust e execute **ExpoRust-Setup-1.0.0.exe**.
 
 ## Escolha sua versão
 
 | Plataforma | Disponibilidade | Acesso |
 | :--- | :--- | :--- |
 | **Android · 0.9.3** | Estável e pública | [Baixar ExpoRust.apk](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk) |
-| **Windows x64 · 1.0.0** | Edição portátil privada | [Baixar para PC](https://github.com/dezoitw/ExpoRust-PC/releases/download/v1.0.0/ExpoRust-1.0.0-Windows-x64.zip) |
+| **Windows x64 · 1.0.0** | Instalador privado | [Baixar para PC](https://github.com/dezoitw/ExpoRust-PC/releases/download/v1.0.0/ExpoRust-Setup-1.0.0.exe) |
 | **Android · 1.0.0** | Testes internos | Apenas notas públicas |
 
 O botão do Android entrega a versão estável do Android. Os recursos da edição 1.0.0 estão descritos a seguir para quem acompanha o desenvolvimento.
 
 ## ExpoRust 1.0.0
 
-### Windows　·　Edição portátil
+### Windows　·　Instalador
 
-Extraia o pacote e abra **ExpoRust.exe**. O programa pede o login do Google quando não encontra uma sessão salva. Com o arquivo **portable.txt** ao lado do executável, as preferências ficam na pasta **data**.
+Abra o ExpoRust pelo menu Iniciar ou pelo atalho opcional na área de trabalho. O programa pede o login do Google quando não encontra uma sessão salva. Com o arquivo **portable.txt** ao lado do executável, as preferências ficam na pasta **data**.
 
 - **Expo Link** atualiza a fila quando recebe títulos e durações das músicas.
 - **Áudio** diferencia Vorbis e Opus em arquivos Ogg. O perfil JBL Quantum 400 foi removido.
