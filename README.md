@@ -1,14 +1,26 @@
 ![ExpoRust — Música no celular e no computador](exporust.png)
 
-<p align="center"><strong>Controle a música do computador pelo celular.</strong><br>Expo Link conecta o player do Windows ao Android na sua rede local.</p>
-<p align="center"><a href="https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust-Setup-1.0.0.exe"><img src="docs/images/download-Windows.svg" width="270" alt="Baixar para Windows"></a><br><sub>PC · Windows x64 · Instalador EXE</sub></p>
-<p align="center"><a href="https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust.apk"><img src="docs/images/download-Android.svg" width="270" alt="Baixar para Android"></a><br><sub>Android · APK público</sub></p>
+## Instalar o ExpoRust
 
-<p align="center"><a href="#primeiros-passos">Primeiros passos</a> · <a href="https://github.com/dezoitw/ExpoRust-Updates#exporust-100">Novidades</a> · <a href="https://dezoitw.pages.dev/#exporust">Site</a></p>
+**A partir da versão 1.0.5**, o próprio aplicativo verifica as atualizações pelo Cloudflare. Para instalar pela primeira vez ou sair da edição antiga, entre no GitHub com uma conta autorizada nos repositórios privados.
 
-## Primeiros passos
+<p align="center"><a href="https://github.com/dezoitw/ExpoRust-Mobile/releases/latest/download/ExpoRust.apk"><img src="docs/images/download-Android.svg" width="250" alt="Baixar para Android"></a>　<a href="https://github.com/dezoitw/ExpoRust-PC/releases/latest/download/ExpoRust.exe"><img src="docs/images/download-Windows.svg" width="250" alt="Baixar para Windows"></a></p>
 
-**Windows x64** — Feche o ExpoRust e execute **ExpoRust-Setup-1.0.0.exe**. O instalador não tem assinatura digital. Confira o SHA-256 na página da versão antes de abrir.
+[Salvar a página de instalação para abrir no navegador](https://github.com/dezoitw/ExpoRust-Updates/raw/refs/heads/main/Instalar-ExpoRust.html) · [Expo Link](#expo-link) · [Suporte](#suporte)
+
+### Android · inclusive para quem está na 0.9.3
+
+Abra **ExpoRust.apk** em Downloads e toque em **Atualizar**. Não desinstale a versão atual. A 0.9.3 consulta apenas as releases públicas e não anuncia a migração automaticamente.
+
+### Windows x64
+
+Feche o player, substitua **ExpoRust.exe** na pasta atual e abra o novo arquivo. Preserve **portable.txt** e a pasta **data**, se existirem.
+
+> [!NOTE]
+> Se o GitHub mostrar **404**, confira se a conta tem acesso à plataforma escolhida. As releases públicas abaixo são edições anteriores e não recebem o novo canal de atualização.
+
+<details>
+<summary>Histórico das edições públicas · Windows 1.0.0 e Android 0.9.3</summary>
 
 ## Escolha sua versão
 
@@ -41,6 +53,8 @@ Abra o ExpoRust pelo menu Iniciar ou pelo atalho opcional na área de trabalho. 
 | **Letras** | O ajuste palavra por palavra limita o número de comparações em gravações longas. |
 | **Conta e atualizações** | A entrada do player principal usa a sessão Google. O download de atualizações abre no navegador, sem permissão do ExpoRust para instalar aplicativos. |
 
+</details>
+
 ## Expo Link
 
 Use as edições compatíveis do PC e do celular em uma rede local de confiança.
@@ -59,7 +73,7 @@ Na página do computador conectado, toque em **Copiar ajustes de áudio do PC �
 </details>
 
 <details>
-<summary><strong>Como conferir o APK estável</strong></summary>
+<summary><strong>Como conferir o APK público antigo</strong></summary>
 
 Na [página de versões](https://github.com/dezoitw/ExpoRust-Updates/releases), escolha **ExpoRust.apk**. Confira o SHA-256 indicado na versão correspondente.
 
