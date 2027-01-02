@@ -1,7 +1,7 @@
 name: Limpeza de versões estáveis
 on:
   release:
-    types: [published, released, edited]
+    types: [published, edited]
   workflow_dispatch:
   schedule:
     - cron: '26 6 * * *'
@@ -26,7 +26,99 @@ jobs:
           cutoff=$(jq -er .published_at <<< "$latest")
           [[ "$tag" =~ ^v[0-9]+([.][0-9]+)*$ ]]
           cd "$RUNNER_TEMP"
-          for pattern in '^ExpoRust[.]apk$' '^ExpoRust-Setup-[0-9]+[.][0-9]+[.][0-9]+[.]exe$'; do
+          for pattern in '^ExpoRust[.]apk
+            item=$(jq -ce --arg p "$pattern" '[.assets[] | select(.name|test($p))] | select(length==1) | .[0] | select(.state=="uploaded" and .size>0)' <<< "$latest")
+            file=$(jq -er .name <<< "$item")
+            digest=$(jq -er .digest <<< "$item")
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            curl -fsSL --retry 3 "https://github.com/$GH_REPO/releases/download/$tag/$file" -o "$file"
+            echo "${digest#sha256:}  $file" | sha256sum --check
+            if [[ "$file" == *.apk ]]; then
+              unzip -tq "$file"
+              unzip -Z1 "$file" | grep -Fx AndroidManifest.xml
+            elif [[ "$file" == *.zip ]]; then
+              unzip -tq "$file"
+              unzip -Z1 "$file" | grep -Fx LICENSE
+              unzip -Z1 "$file" | grep -Fx COMPILAR.md
+            else
+              file "$file" | grep -E 'PE32[+]? executable'
+            fi
+          done
+          gh api --paginate "$api" --jq '.[] | select(.draft==false and .prerelease==false) | [.tag_name,.published_at,.id] | @tsv' > stable
+          while read -r old date id; do
+            [[ "$old" =~ ^v[0-9]+([.][0-9]+)*$ && "$old" != "$tag" && "$date" < "$cutoff" ]] || continue
+            gh api "$api/latest" | jq -e --argjson checked "$latest" '.id==$checked.id and .tag_name==$checked.tag_name and [.assets[].digest]==[$checked.assets[].digest]' >/dev/null
+            gh api "$api/$id" | jq -e --arg old "$old" --arg date "$date" '.tag_name==$old and .published_at==$date and .draft==false and .prerelease==false' >/dev/null
+            gh release delete "$old" --cleanup-tag --yes
+          done < stable
+
+ '^ExpoRust[.]exe
+            item=$(jq -ce --arg p "$pattern" '[.assets[] | select(.name|test($p))] | select(length==1) | .[0] | select(.state=="uploaded" and .size>0)' <<< "$latest")
+            file=$(jq -er .name <<< "$item")
+            digest=$(jq -er .digest <<< "$item")
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            curl -fsSL --retry 3 "https://github.com/$GH_REPO/releases/download/$tag/$file" -o "$file"
+            echo "${digest#sha256:}  $file" | sha256sum --check
+            if [[ "$file" == *.apk ]]; then
+              unzip -tq "$file"
+              unzip -Z1 "$file" | grep -Fx AndroidManifest.xml
+            else
+              file "$file" | grep -E 'PE32[+]? executable'
+            fi
+          done
+          gh api --paginate "$api" --jq '.[] | select(.draft==false and .prerelease==false) | [.tag_name,.published_at,.id] | @tsv' > stable
+          while read -r old date id; do
+            [[ "$old" =~ ^v[0-9]+([.][0-9]+)*$ && "$old" != "$tag" && "$date" < "$cutoff" ]] || continue
+            gh api "$api/latest" | jq -e --argjson checked "$latest" '.id==$checked.id and .tag_name==$checked.tag_name and [.assets[].digest]==[$checked.assets[].digest]' >/dev/null
+            gh api "$api/$id" | jq -e --arg old "$old" --arg date "$date" '.tag_name==$old and .published_at==$date and .draft==false and .prerelease==false' >/dev/null
+            gh release delete "$old" --cleanup-tag --yes
+          done < stable
+
+ '^ExpoRust-PC-source[.]zip
+            item=$(jq -ce --arg p "$pattern" '[.assets[] | select(.name|test($p))] | select(length==1) | .[0] | select(.state=="uploaded" and .size>0)' <<< "$latest")
+            file=$(jq -er .name <<< "$item")
+            digest=$(jq -er .digest <<< "$item")
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            curl -fsSL --retry 3 "https://github.com/$GH_REPO/releases/download/$tag/$file" -o "$file"
+            echo "${digest#sha256:}  $file" | sha256sum --check
+            if [[ "$file" == *.apk ]]; then
+              unzip -tq "$file"
+              unzip -Z1 "$file" | grep -Fx AndroidManifest.xml
+            else
+              file "$file" | grep -E 'PE32[+]? executable'
+            fi
+          done
+          gh api --paginate "$api" --jq '.[] | select(.draft==false and .prerelease==false) | [.tag_name,.published_at,.id] | @tsv' > stable
+          while read -r old date id; do
+            [[ "$old" =~ ^v[0-9]+([.][0-9]+)*$ && "$old" != "$tag" && "$date" < "$cutoff" ]] || continue
+            gh api "$api/latest" | jq -e --argjson checked "$latest" '.id==$checked.id and .tag_name==$checked.tag_name and [.assets[].digest]==[$checked.assets[].digest]' >/dev/null
+            gh api "$api/$id" | jq -e --arg old "$old" --arg date "$date" '.tag_name==$old and .published_at==$date and .draft==false and .prerelease==false' >/dev/null
+            gh release delete "$old" --cleanup-tag --yes
+          done < stable
+
+ '^ExpoRust-Mobile-source[.]zip
+            item=$(jq -ce --arg p "$pattern" '[.assets[] | select(.name|test($p))] | select(length==1) | .[0] | select(.state=="uploaded" and .size>0)' <<< "$latest")
+            file=$(jq -er .name <<< "$item")
+            digest=$(jq -er .digest <<< "$item")
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            curl -fsSL --retry 3 "https://github.com/$GH_REPO/releases/download/$tag/$file" -o "$file"
+            echo "${digest#sha256:}  $file" | sha256sum --check
+            if [[ "$file" == *.apk ]]; then
+              unzip -tq "$file"
+              unzip -Z1 "$file" | grep -Fx AndroidManifest.xml
+            else
+              file "$file" | grep -E 'PE32[+]? executable'
+            fi
+          done
+          gh api --paginate "$api" --jq '.[] | select(.draft==false and .prerelease==false) | [.tag_name,.published_at,.id] | @tsv' > stable
+          while read -r old date id; do
+            [[ "$old" =~ ^v[0-9]+([.][0-9]+)*$ && "$old" != "$tag" && "$date" < "$cutoff" ]] || continue
+            gh api "$api/latest" | jq -e --argjson checked "$latest" '.id==$checked.id and .tag_name==$checked.tag_name and [.assets[].digest]==[$checked.assets[].digest]' >/dev/null
+            gh api "$api/$id" | jq -e --arg old "$old" --arg date "$date" '.tag_name==$old and .published_at==$date and .draft==false and .prerelease==false' >/dev/null
+            gh release delete "$old" --cleanup-tag --yes
+          done < stable
+
+; do
             item=$(jq -ce --arg p "$pattern" '[.assets[] | select(.name|test($p))] | select(length==1) | .[0] | select(.state=="uploaded" and .size>0)' <<< "$latest")
             file=$(jq -er .name <<< "$item")
             digest=$(jq -er .digest <<< "$item")
