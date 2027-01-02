@@ -26,7 +26,7 @@ jobs:
           cutoff=$(jq -er .published_at <<< "$latest")
           [[ "$tag" =~ ^v[0-9]+([.][0-9]+)*$ ]]
           cd "$RUNNER_TEMP"
-          for pattern in '^ExpoRust[.]apk$' '^ExpoRust[.]exe$' '^ExpoRust-PC-source[.]zip$' '^ExpoRust-Mobile-source[.]zip$'; do
+          for pattern in '^ExpoRust[.]apk$' '^ExpoRust[.]exe$'; do
             item=$(jq -ce --arg p "$pattern" '[.assets[] | select(.name|test($p))] | select(length==1) | .[0] | select(.state=="uploaded" and .size>0)' <<< "$latest")
             file=$(jq -er .name <<< "$item")
             digest=$(jq -er .digest <<< "$item")
@@ -43,6 +43,18 @@ jobs:
             else
               file "$file" | grep -E 'PE32[+]? executable'
             fi
+          done
+          for product in PC Mobile; do
+            file="ExpoRust-$product-source.zip"
+            url="https://exporust-private-updates.rairodriguesqueirozz.workers.dev/public/sources/$tag/$file"
+            jq -er .body <<< "$latest" | grep -F "$url"
+            digest=$(jq -er .body <<< "$latest" | awk -v f="**$file**" '$2==f {print $3}' | tr -d '\r')
+            [[ "$digest" =~ ^[a-fA-F0-9]{64}$ ]]
+            curl -fsSL --retry 3 "$url" -o "$file"
+            echo "$digest  $file" | sha256sum --check
+            unzip -tq "$file"
+            unzip -Z1 "$file" | grep -Fx LICENSE
+            unzip -Z1 "$file" | grep -Fx COMPILAR.md
           done
           gh api --paginate "$api" --jq '.[] | select(.draft==false and .prerelease==false) | [.tag_name,.published_at,.id] | @tsv' > stable
           while read -r old date id; do
