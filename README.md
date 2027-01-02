@@ -16,7 +16,7 @@ Os downloads são públicos. A partir desta edição, o próprio player consulta
 
 ExpoRust é uma adaptação de [Aeri](https://github.com/grapedjuice/aeri) e [Aeri Mobile](https://github.com/grapedjuice/aeri-mobile) sob GNU GPLv3. Os arquivos abaixo incluem o código correspondente, a licença e instruções de compilação.
 
-[Fontes do Windows](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust-PC-source.zip) · [Fontes do Android](https://github.com/dezoitw/ExpoRust-Updates/releases/latest/download/ExpoRust-Mobile-source.zip)
+[Fontes do Windows](https://exporust-private-updates.rairodriguesqueirozz.workers.dev/public/sources/v22/ExpoRust-PC-source.zip) · [Fontes do Android](https://exporust-private-updates.rairodriguesqueirozz.workers.dev/public/sources/v22/ExpoRust-Mobile-source.zip)
 
 ## Expo Link
 
